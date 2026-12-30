@@ -634,19 +634,32 @@
 
 </div>
 
-<!-- ================= AUDIO LOKAL ================= -->
+<!-- =====================================================
+     AUDIO — FALLBACK BERBILANG FORMAT
+     Letak fail dalam folder yang sama dengan index.html.
+     Susun ikut keutamaan: MP3 dulu (paling serasi),
+     kemudian M4A, MP4, OGG, WAV.
+     ===================================================== -->
 <audio id="bgm" preload="auto" loop>
+  <source src="lagu.mp3" type="audio/mpeg">
+  <source src="lagu.m4a" type="audio/mp4">
   <source src="lagu.mp4" type="audio/mp4">
+  <source src="lagu.ogg" type="audio/ogg">
+  <source src="lagu.wav" type="audio/wav">
 </audio>
 
 <!-- ================= BUTANG MUZIK ================= -->
 <button class="music-btn" id="musicBtn" aria-label="Togol muzik">♪</button>
 
 <script>
-  /* ================= TUKAR DI SINI ================= */
+  /* =====================================================
+     TUKAR DI SINI
+     ===================================================== */
   const WA_NUMBER = '60123456789'; // nombor WhatsApp penganjur
 
-  /* ================= DOM ================= */
+  /* =====================================================
+     DOM
+     ===================================================== */
   const cover    = document.getElementById('cover');
   const main     = document.getElementById('main');
   const btnBack  = document.getElementById('btnBack');
@@ -655,7 +668,9 @@
 
   let musicOn = false;
 
-  /* ================= MUZIK ================= */
+  /* =====================================================
+     MUZIK — DIAGNOSTIK & KAWALAN
+     ===================================================== */
   function updateMusicUI() {
     if (musicOn) {
       musicBtn.classList.add('playing');
@@ -666,15 +681,38 @@
     }
   }
 
-  /* Cipta fungsi main dengan penangan ralat */
+  /* Diagnostik: tunjuk info dalam Console (F12) */
+  bgm.addEventListener('error', function (e) {
+    console.error('❌ Audio error:', e);
+    console.error('   Src:', bgm.currentSrc || bgm.src || '(tiada)');
+    console.error('   ReadyState:', bgm.readyState);
+    console.error('   NetworkState:', bgm.networkState);
+  }, true);
+
+  bgm.addEventListener('loadedmetadata', function () {
+    console.log('✅ Audio dimuatkan:', bgm.currentSrc);
+    console.log('   Durasi:', bgm.duration.toFixed(2), 'saat');
+  });
+
+  bgm.addEventListener('canplay', function () {
+    console.log('✅ Audio boleh dimainkan');
+  });
+
   function playMusic() {
     bgm.play().then(() => {
       musicOn = true;
       updateMusicUI();
+      console.log('✅ Muzik dimainkan');
     }).catch(err => {
-      console.warn('Tidak dapat main audio:', err);
+      console.error('❌ Gagal main audio:', err.name, '-', err.message);
       musicOn = false;
       updateMusicUI();
+
+      if (err.name === 'NotAllowedError') {
+        console.warn('👉 Pelayar sekat autoplay — klik butang ♪ untuk main');
+      } else if (err.name === 'NotSupportedError') {
+        console.warn('👉 Format fail tak disokong — tukar fail kepada lagu.mp3');
+      }
     });
   }
 
@@ -690,7 +728,9 @@
     else playMusic();
   });
 
-  /* ================= BUKA JEMPUTAN ================= */
+  /* =====================================================
+     BUKA JEMPUTAN
+     ===================================================== */
   btnBack.style.display = 'none';
 
   document.getElementById('btnOpen').addEventListener('click', function () {
@@ -699,7 +739,7 @@
     main.scrollTop = 0;
     btnBack.style.display = 'inline-flex';
 
-    /* Main lagu automatik — gesture pengguna sah */
+    /* Main lagu — gesture pengguna sah */
     playMusic();
   });
 
@@ -711,7 +751,9 @@
     pauseMusic();
   });
 
-  /* ================= RSVP → WHATSAPP ================= */
+  /* =====================================================
+     RSVP → WHATSAPP
+     ===================================================== */
   document.getElementById('rsvpForm').addEventListener('submit', function (e) {
     e.preventDefault();
 
