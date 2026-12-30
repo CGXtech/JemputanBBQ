@@ -16,7 +16,7 @@
   body { font-family:'Jost', system-ui, sans-serif; background:#17110d; color:#3d352c; }
   #app { position:fixed; inset:0; width:100%; height:100dvh; min-height:100vh; overflow:hidden; }
 
-  /* COVER */
+  /* ================= COVER ================= */
   #cover {
     position:absolute; inset:0; z-index:999;
     display:flex; flex-direction:column; align-items:center; justify-content:center;
@@ -92,7 +92,7 @@
     100%{transform:translateY(-230px) scale(.4); opacity:0}
   }
 
-  /* BUTANG */
+  /* ================= BUTANG ================= */
   .btn {
     display:inline-block; width:100%; padding:14px 20px; border:none; border-radius:100px;
     background:#b08d57; color:#fff; font-family:'Jost', sans-serif; font-size:13px;
@@ -109,7 +109,7 @@
   .btn-open:hover { background:#ffb85c; color:#241810; box-shadow:0 0 40px rgba(255,150,50,.55); }
   .btn.secondary { background:#fff; color:#b08d57; border:1px solid #d8c3a5; }
 
-  /* KANDUNGAN */
+  /* ================= KANDUNGAN ================= */
   #main {
     position:absolute; inset:0; overflow-y:auto; overflow-x:hidden;
     -webkit-overflow-scrolling:touch; background:#faf7f2;
@@ -153,6 +153,104 @@
     font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:#b08d57;
   }
 
+  /* ================= TIMELINE ================= */
+  .timeline-card {
+    background:#fff; border:1px solid #f2ebe0; border-radius:18px;
+    padding:26px 20px 18px; margin-bottom:18px;
+    box-shadow:0 8px 30px rgba(61,53,44,.08);
+  }
+
+  .timeline-card h2 {
+    font-family:'Cormorant Garamond', serif;
+    font-size:24px; font-weight:600; margin:0 0 4px; text-align:center;
+  }
+
+  .timeline-card .tl-sub {
+    text-align:center; font-size:11px; letter-spacing:.28em;
+    text-transform:uppercase; color:#b08d57; margin-bottom:26px;
+  }
+
+  .timeline {
+    position:relative;
+    padding-left:28px;
+  }
+
+  /* Garis menegak */
+  .timeline::before {
+    content:'';
+    position:absolute;
+    left:8px;
+    top:6px;
+    bottom:6px;
+    width:2px;
+    background:linear-gradient(
+      to bottom,
+      rgba(216,195,165,.2),
+      #d8c3a5 12%,
+      #b08d57 88%,
+      rgba(176,141,87,.2)
+    );
+    border-radius:2px;
+  }
+
+  .tl-item {
+    position:relative;
+    padding-bottom:22px;
+  }
+  .tl-item:last-child { padding-bottom:0; }
+
+  /* Titik bulatan */
+  .tl-item::before {
+    content:'';
+    position:absolute;
+    left:-27px;
+    top:4px;
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:#fff;
+    border:2px solid #b08d57;
+    box-shadow:0 0 0 4px rgba(176,141,87,.12);
+    z-index:2;
+  }
+
+  .tl-item.highlight::before {
+    background:#ffb85c;
+    border-color:#ff9a2e;
+    box-shadow:0 0 0 5px rgba(255,154,46,.22);
+  }
+
+  .tl-time {
+    display:inline-block;
+    font-size:10px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:#b08d57;
+    background:#faf7f2;
+    border:1px solid #f2ebe0;
+    border-radius:100px;
+    padding:3px 11px;
+    margin-bottom:6px;
+    font-weight:500;
+  }
+
+  .tl-title {
+    font-family:'Cormorant Garamond', serif;
+    font-size:19px;
+    font-weight:600;
+    color:#3d352c;
+    margin:0 0 3px;
+    line-height:1.25;
+  }
+
+  .tl-desc {
+    font-size:13.5px;
+    line-height:1.55;
+    color:#7a6f62;
+    margin:0;
+  }
+
+  /* Kad umum */
   .card {
     background:#fff; border:1px solid #f2ebe0; border-radius:18px;
     padding:22px 18px; margin-bottom:18px; box-shadow:0 8px 30px rgba(61,53,44,.08);
@@ -207,6 +305,7 @@
     .hero h1 { font-size:30px; }
     .cover-invite { font-size:16px; }
     .hero-invite { font-size:16px; }
+    .tl-title { font-size:17px; }
   }
 </style>
 </head>
@@ -214,7 +313,7 @@
 
 <div id="app">
 
-  <!-- COVER -->
+  <!-- ================= COVER ================= -->
   <div id="cover">
     <div class="smoke"></div>
     <div class="cover-content">
@@ -246,7 +345,7 @@
     <div class="ember" style="left:44%; animation-delay:2.4s"></div>
   </div>
 
-  <!-- BUTANG BACK -->
+  <!-- ================= BUTANG BACK ================= -->
   <button class="btn-back" id="btnBack" aria-label="Kembali ke cover">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
          stroke-linecap="round" stroke-linejoin="round">
@@ -255,7 +354,7 @@
     Kembali
   </button>
 
-  <!-- KANDUNGAN -->
+  <!-- ================= KANDUNGAN ================= -->
   <div id="main">
     <div class="wrap">
 
@@ -271,7 +370,47 @@
         </p>
       </div>
 
-      <!-- LOKASI -->
+      <!-- ================= TIMELINE ================= -->
+      <div class="timeline-card">
+        <h2>Detik Terakhir Kita</h2>
+        <div class="tl-sub">Aturcara Malam</div>
+
+        <div class="timeline">
+
+          <div class="tl-item">
+            <span class="tl-time">5:00 Petang</span>
+            <h3 class="tl-title">Ketibaan &amp; Santai</h3>
+            <p class="tl-desc">Himpun bersama, tegur sapa dan nikmati suasana petang.</p>
+          </div>
+
+          <div class="tl-item highlight">
+            <span class="tl-time">5:30 Petang</span>
+            <h3 class="tl-title">Bakar-Bakar (BBQ) 🔥</h3>
+            <p class="tl-desc">Api mula menyala — daging, ayam, sosej dan jagung dibakar bersama.</p>
+          </div>
+
+          <div class="tl-item">
+            <span class="tl-time">7:00 Malam</span>
+            <h3 class="tl-title">Pot Luck Dinner</h3>
+            <p class="tl-desc">Nikmati hidangan pot luck yang dibawa bersama-sama.</p>
+          </div>
+
+          <div class="tl-item highlight">
+            <span class="tl-time">8:30 Malam</span>
+            <h3 class="tl-title">Detik &amp; Kenangan</h3>
+            <p class="tl-desc">Tangkap gambar, bergurau dan simpan memori terakhir kita bersama.</p>
+          </div>
+
+          <div class="tl-item">
+            <span class="tl-time">10:00 Malam</span>
+            <h3 class="tl-title">Bersurai</h3>
+            <p class="tl-desc">Pulang dengan hati yang penuh kenangan manis.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ================= LOKASI ================= -->
       <div class="card">
         <h2>Lokasi</h2>
         <p>
@@ -291,7 +430,7 @@
         </a>
       </div>
 
-      <!-- RSVP -->
+      <!-- ================= RSVP ================= -->
       <div class="card">
         <h2>Ambil Kehadiran</h2>
         <form id="rsvpForm">
@@ -326,19 +465,18 @@
 </div>
 
 <!-- =====================================================
-     AUDIO — 2 fallback:
-     1) lagu.mp3 (jika anda tukar nama fail)
-     2) nama fail panjang yang di-URL-encode (nama asal anda sekarang)
+     AUDIO — guna nama fail sebenar dari GitHub anda
      ===================================================== -->
 <audio id="bgm" preload="auto" loop>
+  <source src="One%20Punch%20Man%20Emotional%20Soundtrack%20Cover%20Arranged%20by%20Jackon%20TC%20%E3%80%8E%E3%83%AF%E3%83%B3%E3%83%91%E3%83%B3%E3%83%9E%E3%83%B3%20%E3%80%8F%20%20Sad%20theme.mp3" type="audio/mpeg">
   <source src="lagu.mp3" type="audio/mpeg">
 </audio>
 
-<!-- BUTANG MUZIK -->
+<!-- ================= BUTANG MUZIK ================= -->
 <button class="music-btn" id="musicBtn" aria-label="Togol muzik">♪</button>
 
 <script>
-  /* TUKAR NOMBOR WHATSAPP DI SINI */
+  /* ================= TUKAR NOMBOR WHATSAPP DI SINI ================= */
   const WA_NUMBER = '60123456789';
 
   const cover    = document.getElementById('cover');
